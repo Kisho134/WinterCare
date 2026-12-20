@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eff6ff" />
+  <title>WinterCare | Daily Wellness Check-in</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WinterCare home">
+        <span class="brand-mark">❄</span>
+        <span>WinterCare</span>
+      </a>
+      <span class="top-note"><span class="live-dot"></span> Family care dashboard</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">WINTER WELLNESS COMPANION</p>
+          <h1>A little check-in.<br><span>A lot of peace of mind.</span></h1>
+          <p class="hero-copy">A simple way for families to keep up with daily wellness during colder days.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="house">⌂</div><div class="snow snow-one">✦</div><div class="snow snow-two">✧</div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Today's summary">
+        <article class="summary-card">
+          <div class="summary-icon blue">♡</div><div><p>Today's status</p><strong id="summaryStatus">No check-in yet</strong></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon violet">◷</div><div><p>Last check-in</p><strong id="summaryTime">Not recorded</strong></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon amber">!</div><div><p>Care reminder</p><strong id="summaryReminder">Set a daily check-in</strong></div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">DAILY WELLNESS</p><h2>How are you feeling today?</h2></div>
+            <span class="date-pill" id="todayLabel"></span>
+          </div>
+          <p class="muted">Choose the option that best describes how you feel right now.</p>
+          <div class="mood-options" role="group" aria-label="Select wellness status">
+            <button class="mood" data-status="Good"><span>😊</span><b>I'm good</b><small>Feeling well</small></button>
+            <button class="mood" data-status="Unwell"><span>🤒</span><b>Not feeling well</b><small>I need a check-in</small></button>
+            <button class="mood" data-status="Need Help"><span>🆘</span><b>I need help</b><small>Please contact me</small></button>
+          </div>
+          <label class="field-label" for="note">Optional note</label>
+          <textarea id="note" rows="3" maxlength="240" placeholder="Add a short note (for example: feeling cold or need groceries)"></textarea>
+          <button class="primary-btn" id="saveCheckin">Save today's check-in <span>→</span></button>
+          <p class="inline-message" id="checkinMessage" role="status"></p>
+        </section>
+
+        <section class="panel profile-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CARE PROFILE</p><h2>Trusted contact</h2></div><span class="profile-icon">♧</span></div>
+          <p class="muted">Save the person to contact if support is needed.</p>
+          <form id="profileForm">
+            <label class="field-label" for="personName">Person's name</label>
+            <input id="personName" required maxlength="60" placeholder="e.g. Lakshmi" />
+            <label class="field-label" for="contactName">Emergency contact name</label>
+            <input id="contactName" required maxlength="60" placeholder="e.g. Ravi (son)" />
+            <label class="field-label" for="contactPhone">Contact phone number</label>
+            <input id="contactPhone" type="tel" required maxlength="20" placeholder="e.g. +91 98765 43210" />
+            <label class="field-label" for="reminderTime">Daily check-in reminder time</label>
+            <input id="reminderTime" type="time" value="09:00" />
+            <button class="secondary-btn" type="submit">Save care profile</button>
+            <p class="inline-message" id="profileMessage" role="status"></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="panel alert-panel">
+        <div class="alert-symbol">!</div>
+        <div class="alert-copy"><p class="eyebrow">CARE FOLLOW-UP</p><h2 id="alertTitle">You're all set to begin</h2><p id="alertText" class="muted">Save a care profile and complete a daily check-in to see your care status here.</p></div>
+        <a id="callContact" class="call-btn disabled" href="#" aria-disabled="true">Call trusted contact</a>
+      </section>
+
+      <section class="safety-note">
+        <span>ⓘ</span><p><b>Important:</b> WinterCare is a family check-in and reminder prototype, not an emergency-response service or medical device. If someone is in immediate danger, contact local emergency services directly.</p>
+      </section>
+    </main>
+    <footer>Made with care for colder days · WinterCare prototype</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
