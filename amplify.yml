@@ -3,9 +3,9 @@ frontend:
   phases:
     build:
       commands:
-        - echo "WinterCare static website ready"
+        - npm run build
   artifacts:
-    baseDirectory: .
+    baseDirectory: dist
     files:
       - '**/*'
   cache:
